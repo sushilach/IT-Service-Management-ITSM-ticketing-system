@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="card-title">Thank you</h3>
+                    <p class="card-text">Your ticket has been submitted successfully.</p>
+                    {% if ticket %}
+                        <p>Your case number is <strong>{{ ticket.id }}</strong>.</p>
+                    {% endif %}
+                    <a class="btn btn-primary" href="{{ url_for('submit_ticket') }}">Submit another ticket</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

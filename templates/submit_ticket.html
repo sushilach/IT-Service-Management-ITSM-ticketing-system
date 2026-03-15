@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Ticket{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title mb-3">Submit IT Support Ticket</h3>
+
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('submit_ticket') }}">
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input class="form-control" type="text" name="username" required value="{{ username|default('') }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" type="email" name="email" required value="{{ email|default('') }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone (optional)</label>
+                            <input class="form-control" type="tel" name="phone" value="{{ phone|default('') }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input class="form-control" type="text" name="title" required value="{{ title|default('') }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="4" required>{{ description|default('') }}</textarea>
+                        </div>
+
+                        {% if category %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3 p-3 bg-light border">
+                                    <strong>Category (AI-Detected):</strong><br>
+                                    <span class="badge bg-info">{{ category }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3 p-3 bg-light border">
+                                    <strong>Priority (AI-Detected):</strong><br>
+                                    <span class="badge {% if priority=='Critical' %}bg-danger{% elif priority=='High' %}bg-warning text-dark{% else %}bg-success{% endif %}">{{ priority }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="d-flex justify-content-between">
+                            <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">View Dashboard</a>
+                            <button class="btn btn-primary" type="submit">Submit Ticket</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Trash{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Deleted Tickets (15-Day Recovery)</h3>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    {% if deleted_tickets %}
+        <p class="text-muted">Deleted tickets are automatically purged after 15 days.</p>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Deleted On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in deleted_tickets %}
+                    <tr class="table-warning">
+                        <td>{{ ticket.id }}</td>
+                        <td>{{ ticket.username or '-' }}</td>
+                        <td>{{ ticket.email or '-' }}</td>
+                        <td>{{ ticket.phone or '-' }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.description }}</td>
+                        <td>{{ ticket.category or 'General' }}</td>
+                        <td>
+                            <span class="badge {% if ticket.priority=='Critical' %}bg-danger{% elif ticket.priority=='High' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                                {{ ticket.priority }}
+                            </span>
+                        </td>
+                        <td class="fw-bold">{{ ticket.status }}</td>
+                        <td>{{ ticket.deleted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('restore_ticket', ticket_id=ticket.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Restore
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-trash"></i> No deleted tickets in trash.
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h3 class="mb-3">All Support Tickets</h3>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    {% if session.get('role') == 'admin' %}
+                        <th>Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr class="{% if ticket.status=='Open' %}table-success{% elif ticket.status=='In Progress' %}table-info{% elif ticket.status=='Closed' %}table-danger{% else %}table-secondary{% endif %}">
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.username or '-' }}</td>
+                    <td>{{ ticket.email or '-' }}</td>
+                    <td>{{ ticket.phone or '-' }}</td>
+                    <td>{{ ticket.title }}</td>
+                    <td>{{ ticket.description }}</td>
+                    <td>{{ ticket.category or 'General' }}</td>
+                    <td>
+                        <span class="badge {% if ticket.priority=='Critical' %}bg-danger{% elif ticket.priority=='High' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                            {{ ticket.priority }}
+                        </span>
+                    </td>
+                    <td class="fw-bold">{{ ticket.status }}</td>
+                    {% if session.get('role') == 'admin' %}
+                        <td>
+                            <div class="d-flex flex-column gap-2">
+                                <!-- Update Status -->
+                                <form method="POST" action="{{ url_for('update_status', ticket_id=ticket.id) }}" class="d-flex">
+                                    <select name="status" class="form-select form-select-sm me-2 bg-white">
+                                        <option value="Open" {% if ticket.status=='Open' %}selected{% endif %}>Open</option>
+                                        <option value="In Progress" {% if ticket.status=='In Progress' %}selected{% endif %}>In Progress</option>
+                                        <option value="Closed" {% if ticket.status=='Closed' %}selected{% endif %}>Closed</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary" type="submit">Update</button>
+                                </form>
+                                
+                                <!-- Update Category -->
+                                <form method="POST" action="{{ url_for('update_category', ticket_id=ticket.id) }}" class="d-flex">
+                                    <select name="category" class="form-select form-select-sm me-2 bg-white">
+                                        <option value="General" {% if ticket.category=='General' %}selected{% endif %}>General</option>
+                                        <option value="Hardware" {% if ticket.category=='Hardware' %}selected{% endif %}>Hardware</option>
+                                        <option value="Software" {% if ticket.category=='Software' %}selected{% endif %}>Software</option>
+                                        <option value="Network" {% if ticket.category=='Network' %}selected{% endif %}>Network</option>
+                                        <option value="Account" {% if ticket.category=='Account' %}selected{% endif %}>Account</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-info" type="submit">Cat</button>
+                                </form>
+                                
+                                <!-- Update Priority -->
+                                <form method="POST" action="{{ url_for('update_priority', ticket_id=ticket.id) }}" class="d-flex">
+                                    <select name="priority" class="form-select form-select-sm me-2 bg-white">
+                                        <option value="Low" {% if ticket.priority=='Low' %}selected{% endif %}>Low</option>
+                                        <option value="Medium" {% if ticket.priority=='Medium' %}selected{% endif %}>Medium</option>
+                                        <option value="High" {% if ticket.priority=='High' %}selected{% endif %}>High</option>
+                                        <option value="Critical" {% if ticket.priority=='Critical' %}selected{% endif %}>Critical</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-warning text-dark" type="submit">Pri</button>
+                                </form>
+                                
+                                <!-- Delete -->
+                                <form method="POST" action="{{ url_for('delete_ticket', ticket_id=ticket.id) }}" onsubmit="return confirm('Delete ticket #{{ ticket.id }}?');">
+                                    <button class="btn btn-sm btn-danger w-100" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    {% endif %}
+                </tr>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
