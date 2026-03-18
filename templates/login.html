@@ -3,8 +3,16 @@
 {% block title %}Login{% endblock %}
 
 {% block content %}
-  <div class="row justify-content-center">
-    <div class="col-md-4">
+  <div class="row justify-content-center g-4">
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h4 class="card-title mb-2">Welcome Back</h4>
+          <p class="text-muted mb-0">Sign in to submit tickets or manage the support queue.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5 col-md-8">
       <div class="card">
         <div class="card-body">
           <h4 class="card-title mb-3">Login</h4>
@@ -18,7 +26,7 @@
               <input class="form-control" name="password" type="password" required>
             </div>
             <div class="d-flex justify-content-between">
-              <small>Demo creds: admin/admin or employee/employee</small>
+              <small class="text-muted">Demo: admin/admin or employee/employee</small>
               <button class="btn btn-primary" type="submit">Login</button>
             </div>
           </form>

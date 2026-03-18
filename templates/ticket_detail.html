@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Ticket Details{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+        <h3 class="mb-1">Ticket {{ ticket.case_number or ('ID-' ~ ticket.id) }}</h3>
+        <p class="text-muted mb-0">Full timeline of comments, updates, and audit events.</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') if session.get('role') == 'admin' else url_for('my_tickets') }}">Back</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Ticket Summary</h5>
+                <div class="mb-2"><strong>Title:</strong> {{ ticket.title }}</div>
+                <div class="mb-2"><strong>Description:</strong> {{ ticket.description }}</div>
+                <div class="mb-2"><strong>Name:</strong> {{ ticket.username or '-' }}</div>
+                <div class="mb-2"><strong>Email:</strong> {{ ticket.email or '-' }}</div>
+                <div class="mb-2"><strong>Category:</strong> {{ ticket.category or 'General' }}</div>
+                <div class="mb-2"><strong>Priority:</strong> {{ ticket.priority }}</div>
+                <div class="mb-2"><strong>Status:</strong> {{ ticket.status }}</div>
+                <div class="mb-2">
+                    <strong>Due Date:</strong>
+                    {% if ticket.due_date %}
+                        {{ ticket.due_date.strftime('%Y-%m-%d %H:%M') }}
+                        {% if ticket.status != 'Closed' and ticket.due_date < now %}
+                            <span class="badge bg-danger">Overdue</span>
+                        {% endif %}
+                    {% else %}
+                        -
+                    {% endif %}
+                </div>
+                <div class="mb-2"><strong>Escalated:</strong> {{ 'Yes' if ticket.escalated else 'No' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Add Comment</h5>
+                <form method="POST" action="{{ url_for('add_comment', ticket_id=ticket.id) }}">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="comment" rows="3" placeholder="Share an update on this ticket" required></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-chat-left-text"></i> Post Update</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Timeline</h5>
+                <div class="d-flex flex-column gap-3">
+                    {% for event in timeline %}
+                    <div class="timeline-item border rounded-3 p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-dark text-uppercase">{{ event.event_type }}</span>
+                            <small class="text-muted">{{ event.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </div>
+                        <div class="mt-2">{{ event.message }}</div>
+                        <small class="text-muted">By: {{ event.actor or 'system' }}</small>
+                    </div>
+                    {% else %}
+                    <div class="text-muted">No timeline events yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

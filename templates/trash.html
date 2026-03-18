@@ -4,17 +4,20 @@
 
 {% block content %}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Deleted Tickets (15-Day Recovery)</h3>
+        <div>
+            <h3 class="mb-1">Deleted Tickets</h3>
+            <p class="text-muted mb-0">Items stay recoverable for 15 days before permanent purge.</p>
+        </div>
         <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
     </div>
 
     {% if deleted_tickets %}
-        <p class="text-muted">Deleted tickets are automatically purged after 15 days.</p>
         <div class="table-responsive">
-            <table class="table table-striped table-bordered">
+            <table class="table table-hover align-middle mb-0">
                 <thead class="table-dark">
                     <tr>
-                        <th>ID</th>
+                        <th>S.N</th>
+                        <th>Case No</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Phone</th>
@@ -30,7 +33,8 @@
                 <tbody>
                     {% for ticket in deleted_tickets %}
                     <tr class="table-warning">
-                        <td>{{ ticket.id }}</td>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ ticket.case_number or ('ID-' ~ ticket.id) }}</td>
                         <td>{{ ticket.username or '-' }}</td>
                         <td>{{ ticket.email or '-' }}</td>
                         <td>{{ ticket.phone or '-' }}</td>
@@ -47,7 +51,7 @@
                         <td>
                             <form method="POST" action="{{ url_for('restore_ticket', ticket_id=ticket.id) }}" style="display:inline;">
                                 <button type="submit" class="btn btn-sm btn-success">
-                                    <i class="bi bi-arrow-counterclockwise"></i> Restore
+                                    <i class="bi bi-arrow-counterclockwise"></i> Restore Ticket
                                 </button>
                             </form>
                         </td>

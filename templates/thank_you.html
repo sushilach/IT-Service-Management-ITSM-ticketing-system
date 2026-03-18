@@ -4,15 +4,18 @@
 
 {% block content %}
     <div class="row justify-content-center">
-        <div class="col-md-6">
+        <div class="col-lg-6 col-md-8">
             <div class="card text-center">
                 <div class="card-body">
-                    <h3 class="card-title">Thank you</h3>
-                    <p class="card-text">Your ticket has been submitted successfully.</p>
+                    <h3 class="card-title mb-2">Ticket Submitted</h3>
+                    <p class="card-text text-muted">Thanks for reporting the issue. Our support team will review it shortly.</p>
                     {% if ticket %}
-                        <p>Your case number is <strong>{{ ticket.id }}</strong>.</p>
+                        <p>Your case number is <strong>{{ ticket.case_number or ('ID-' ~ ticket.id) }}</strong>.</p>
                     {% endif %}
-                    <a class="btn btn-primary" href="{{ url_for('submit_ticket') }}">Submit another ticket</a>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a class="btn btn-primary" href="{{ url_for('submit_ticket') }}">Submit Another Ticket</a>
+                        <a class="btn btn-outline-secondary" href="{{ url_for('home') }}">Back Home</a>
+                    </div>
                 </div>
             </div>
         </div>
